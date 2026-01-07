@@ -21,7 +21,7 @@ export const useLanguage = () => useContext(LanguageContext)
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("zh")
 
-  // 从本地存储加载语言设置
+  // Load language settings from local storage
   useEffect(() => {
     const savedLanguage = localStorage.getItem("language") as Language
     if (savedLanguage && ["zh", "en", "ja"].includes(savedLanguage)) {
@@ -29,12 +29,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  // 保存语言设置到本地存储
+  // Save language settings to local storage
   useEffect(() => {
     localStorage.setItem("language", language)
   }, [language])
 
-  // 翻译函数
+  // Translation function
   const t = (key: string) => getTranslation(key, language)
 
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>

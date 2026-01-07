@@ -28,7 +28,7 @@ export default function VideosPage() {
         const trailers = await getAllTrailers()
         setVideos(trailers)
 
-        // 随机选择一个视频缩略图作为背景
+        // Randomly select a video thumbnail as background
         if (trailers.length > 0) {
           const randomIndex = Math.floor(Math.random() * trailers.length)
           setBackgroundImage(trailers[randomIndex].thumbnail)
@@ -62,7 +62,7 @@ export default function VideosPage() {
 
   return (
     <div className="min-h-screen relative">
-      {/* 若隐若现的背景图 */}
+      {/* Subtle background image */}
       {backgroundImage && (
         <div
           className="fixed inset-0 bg-cover bg-center bg-no-repeat z-0 opacity-20"
@@ -70,7 +70,7 @@ export default function VideosPage() {
         />
       )}
 
-      {/* 黑色半透明背景 */}
+      {/* Black semi-transparent background */}
       <div className="fixed inset-0 bg-black bg-opacity-80 z-0"></div>
 
       <div className="max-w-7xl mx-auto relative z-10 p-6">

@@ -37,7 +37,7 @@ export default function ArtisticGalleryClient() {
         if (data) {
           setAnimeList(data)
 
-          // 随机选择一张图片作为背景
+          // Randomly select an image as background
           if (data.length > 0) {
             const randomIndex = Math.floor(Math.random() * data.length)
             const randomImage = data[randomIndex].bannerImage || data[randomIndex].coverImage.extraLarge
@@ -66,7 +66,7 @@ export default function ArtisticGalleryClient() {
 
   return (
     <div className="min-h-screen relative">
-      {/* 若隐若现的背景图 */}
+      {/* Subtle background image */}
       {backgroundImage && (
         <div
           className="fixed inset-0 bg-cover bg-center bg-no-repeat z-0 opacity-20"
@@ -74,7 +74,7 @@ export default function ArtisticGalleryClient() {
         />
       )}
 
-      {/* 黑色半透明背景 */}
+      {/* Black semi-transparent background */}
       <div className="fixed inset-0 bg-black bg-opacity-80 z-0"></div>
 
       <div className="max-w-7xl mx-auto relative z-10 p-6">

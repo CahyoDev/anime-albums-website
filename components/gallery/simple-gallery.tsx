@@ -66,7 +66,7 @@ export default function SimpleGallery({ items }: SimpleGalleryProps) {
         ))}
       </div>
 
-      {/* 简单的图片查看模态框 */}
+      {/* Simple image view modal */}
       {selectedImage && (
         <div className="simple-modal" onClick={handleClose}>
           <div className="simple-modal-content" onClick={(e) => e.stopPropagation()}>

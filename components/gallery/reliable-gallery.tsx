@@ -35,12 +35,12 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
   const loaderRef = useRef<HTMLDivElement>(null)
   const ITEMS_PER_PAGE = 20
 
-  // 初始加载第一页
+  // Load first page initially
   useEffect(() => {
     loadInitialItems()
   }, [items])
 
-  // 加载初始项目
+  // Load initial items
   const loadInitialItems = () => {
     const initialItems = items.slice(0, ITEMS_PER_PAGE)
     setVisibleItems(initialItems)
@@ -48,13 +48,13 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
     setAllLoaded(initialItems.length >= items.length)
   }
 
-  // 加载更多项目
+  // Load more items
   const loadMoreItems = useCallback(() => {
     if (loading || allLoaded) return
 
     setLoading(true)
 
-    // 模拟加载延迟
+    // Simulate loading delay
     setTimeout(() => {
       const nextPage = page + 1
       const startIndex = (nextPage - 1) * ITEMS_PER_PAGE
@@ -73,7 +73,7 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
     }, 300)
   }, [items, loading, allLoaded, page])
 
-  // 设置交叉观察器来检测何时滚动到底部
+  // Set up intersection observer to detect when scrolling to bottom
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -97,7 +97,7 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
 
   const handleImageClick = (item: AnimeItem, index: number) => {
     setSelectedImage(item)
-    // 计算在整个数据集中的索引
+    // Calculate index in the entire dataset
     const fullIndex = visibleItems.findIndex((visibleItem) => visibleItem.id === item.id)
     setCurrentIndex(fullIndex)
   }
@@ -120,7 +120,7 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
 
   return (
     <div className="gallery-wrapper">
-      {/* 图库容器 */}
+      {/* Gallery container */}
       <div className={layout === "grid" ? "reliable-grid-gallery" : "reliable-masonry-gallery"}>
         {visibleItems.map((item, index) => (
           <div
@@ -146,7 +146,7 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
         ))}
       </div>
 
-      {/* 加载更多指示器 */}
+      {/* Load more indicator */}
       <div ref={loaderRef} className="load-more-indicator">
         {loading && (
           <div className="flex justify-center py-4">
@@ -158,7 +158,7 @@ export default function ReliableGallery({ items, layout }: ReliableGalleryProps)
         )}
       </div>
 
-      {/* 图片查看模态框 */}
+      {/* Image view modal */}
       {selectedImage && (
         <div className="reliable-modal" onClick={handleClose}>
           <div className="reliable-modal-content">

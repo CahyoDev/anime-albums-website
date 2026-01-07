@@ -22,7 +22,7 @@ export default function Live2dWrapper() {
   )
 }
 
-// 为TypeScript添加全局类型定义
+// Add global type definition for TypeScript
 declare global {
   interface Window {
     L2Dwidget: {

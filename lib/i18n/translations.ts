@@ -7,7 +7,7 @@ export interface Translations {
 }
 
 export const translations: Translations = {
-  // 通用
+  // General
   enter: {
     zh: "进入",
     en: "Enter",
@@ -24,7 +24,7 @@ export const translations: Translations = {
     ja: "読み込み中...",
   },
 
-  // 首页
+  // Home page
   siteTitle: {
     zh: "二次元收藏馆",
     en: "Anime Collection",
@@ -41,7 +41,7 @@ export const translations: Translations = {
     ja: "カテゴリを探索",
   },
 
-  // 菜单项
+  // Menu items
   menuAction: {
     zh: "动作",
     en: "Action",
@@ -78,14 +78,14 @@ export const translations: Translations = {
     ja: "概要",
   },
 
-  // 视频页
+  // Videos page
   videosCollection: {
     zh: "视频集",
     en: "Videos Collection",
     ja: "動画コレクション",
   },
 
-  // 关于页
+  // About page
   aboutTitle: {
     zh: "关于二次元收藏馆",
     en: "About Anime Collection",

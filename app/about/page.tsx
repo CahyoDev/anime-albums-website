@@ -33,13 +33,13 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen relative">
-      {/* 若隐若现的背景图 */}
+      {/* Subtle background image */}
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat z-0 opacity-20"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       />
 
-      {/* 黑色半透明背景 */}
+      {/* Black semi-transparent background */}
       <div className="fixed inset-0 bg-black bg-opacity-80 z-0"></div>
 
       <div className="relative z-10 p-6">

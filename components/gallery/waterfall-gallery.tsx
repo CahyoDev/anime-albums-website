@@ -68,7 +68,7 @@ export default function WaterfallGallery({ items }: WaterfallGalleryProps) {
         ))}
       </div>
 
-      {/* 图片查看模态框 */}
+      {/* Image view modal */}
       {selectedImage && (
         <div className="simple-modal" onClick={handleClose}>
           <div className="simple-modal-content" onClick={(e) => e.stopPropagation()}>

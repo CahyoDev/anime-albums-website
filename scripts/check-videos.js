@@ -2,27 +2,27 @@ import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 
-// 获取当前文件的目录
+// Get current file directory
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// 检查本地视频文件
+// Check local video files
 async function checkLocalVideos() {
   try {
     const localVideosPath = path.join(process.cwd(), "public", "data", "local-videos.json")
 
-    // 如果本地视频文件不存在，创建一个空数组
+    // If local video file doesn't exist, create an empty array
     if (!fs.existsSync(localVideosPath)) {
       fs.writeFileSync(localVideosPath, JSON.stringify([], null, 2))
       console.log(`Created empty local-videos.json at ${localVideosPath}`)
       return
     }
 
-    // 读取本地视频信息
+    // Read local video information
     const localVideos = JSON.parse(fs.readFileSync(localVideosPath, "utf8"))
     console.log(`Found ${localVideos.length} local videos in the JSON file`)
 
-    // 验证每个视频文件是否存在
+    // Validate if each video file exists
     const validVideos = []
     const invalidVideos = []
 
@@ -31,7 +31,7 @@ async function checkLocalVideos() {
 
       if (fs.existsSync(videoPath)) {
         console.log(`✅ Video exists: ${video.videoPath}`)
-        // 检查文件大小
+        // Check file size
         const stats = fs.statSync(videoPath)
         const fileSizeInMB = stats.size / (1024 * 1024)
         console.log(`   File size: ${fileSizeInMB.toFixed(2)} MB`)
@@ -41,7 +41,7 @@ async function checkLocalVideos() {
         invalidVideos.push(video)
       }
 
-      // 检查缩略图
+      // Check thumbnail
       if (video.thumbnailPath) {
         const thumbnailPath = path.join(process.cwd(), "public", video.thumbnailPath)
         if (fs.existsSync(thumbnailPath)) {
@@ -52,7 +52,7 @@ async function checkLocalVideos() {
       }
     }
 
-    // 更新本地视频信息，只保留有效的视频
+    // Update local video information, only keep valid videos
     if (invalidVideos.length > 0) {
       console.log(`\n⚠️ Found ${invalidVideos.length} invalid videos:`)
       invalidVideos.forEach((video) => {
@@ -65,7 +65,7 @@ async function checkLocalVideos() {
       console.log(`\n✅ All ${validVideos.length} videos are valid!`)
     }
 
-    // 检查视频目录结构
+    // Check video directory structure
     const videosDir = path.join(process.cwd(), "public", "videos")
     const thumbnailsDir = path.join(process.cwd(), "public", "thumbnails")
 
@@ -94,5 +94,5 @@ async function checkLocalVideos() {
   }
 }
 
-// 运行检查
+// Run check
 checkLocalVideos()

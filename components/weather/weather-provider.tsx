@@ -30,7 +30,7 @@ export default function WeatherProvider({ children }: { children: React.ReactNod
     [],
   )
 
-  // 初始化天气效果
+  // Initialize weather effects
   useEffect(() => {
     if (weatherType === "rain") {
       const drops = []

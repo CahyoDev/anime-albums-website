@@ -1,6 +1,6 @@
 import ArtisticGalleryClient from "./ArtisticGalleryClient"
 
-// 为静态导出生成路径参数
+// Generate path parameters for static export
 export async function generateStaticParams() {
   return [{ category: "Action" }]
 }

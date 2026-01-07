@@ -29,7 +29,7 @@ export default function StackedGallery({ items, stackSize = 5 }: StackedGalleryP
   const [selectedStack, setSelectedStack] = useState<number | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
-  // 将项目分组为堆栈
+  // Group items into stacks
   const stacks = []
   for (let i = 0; i < items.length; i += stackSize) {
     stacks.push(items.slice(i, i + stackSize))
@@ -60,8 +60,8 @@ export default function StackedGallery({ items, stackSize = 5 }: StackedGalleryP
         {stacks.map((stack, stackIndex) => (
           <div key={`stack-${stackIndex}`} className="stack-container" onClick={() => handleStackClick(stackIndex)}>
             {stack.map((item, itemIndex) => {
-              const offset = itemIndex * 10 // 每张图片的偏移量
-              const zIndex = stack.length - itemIndex // z-index 确保正确的堆叠顺序
+              const offset = itemIndex * 10 // Offset for each image
+              const zIndex = stack.length - itemIndex // z-index ensures correct stacking order
 
               return (
                 <div
@@ -92,7 +92,7 @@ export default function StackedGallery({ items, stackSize = 5 }: StackedGalleryP
         ))}
       </div>
 
-      {/* 轮播查看模态框 - 简化动画实现 */}
+      {/* Carousel view modal - simplified animation implementation */}
       {selectedStack !== null && (
         <div className="carousel-modal" onClick={handleClose}>
           <div className="carousel-content" onClick={(e) => e.stopPropagation()}>

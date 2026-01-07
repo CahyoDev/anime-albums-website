@@ -1,14 +1,14 @@
-// 直接导入JSON数据
+// Directly import JSON data
 import genresData from "../../../public/data/genres.json"
 import CategoryGalleryClient from "./CategoryGalleryClient"
 
-// 为静态导出生成路径参数
+// Generate path parameters for static export
 export async function generateStaticParams() {
   try {
-    // 直接使用导入的JSON数据
+    // Directly use imported JSON data
     const categories = Object.keys(genresData)
 
-    // 为每个类别生成路径参数
+    // Generate path parameters for each category
     return categories.map((category) => ({
       category: category,
     }))
