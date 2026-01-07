@@ -22,7 +22,7 @@ interface AnimeItem {
 
 interface ReliableGalleryProps {
   items: AnimeItem[]
-  layout: "grid" | "masonry" // grid用于Action和Drama，masonry用于Comedy、Romance和Fantasy
+  layout: "grid" | "masonry" // grid for Action and Drama, masonry for Comedy, Romance and Fantasy
 }
 
 export default function ReliableGallery({ items, layout }: ReliableGalleryProps) {
