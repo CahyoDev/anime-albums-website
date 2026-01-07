@@ -60,7 +60,7 @@
   }
 }
 
-/* 简单的淡入动画 */
+/* Simple fade-in animation */
 .fade-in-element {
   opacity: 0;
   animation: fadeIn 0.8s ease-in-out forwards;
@@ -94,7 +94,7 @@
   }
 }
 
-/* 菜单样式 */
+/* Menu styles */
 .menu-overlay {
   position: fixed;
   top: 0;
@@ -161,7 +161,7 @@
   transform-origin: bottom left;
 }
 
-/* 视频网格样式 */
+/* Video grid styles */
 .video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -569,7 +569,7 @@
   }
 }
 
-/* 可靠图库样式 */
+/* Reliable gallery styles */
 .gallery-wrapper {
   width: 100%;
   position: relative;
@@ -602,7 +602,7 @@
   transition: width 0.3s ease;
 }
 
-/* 网格布局 - 用于Action和Drama */
+/* Grid layout - for Action and Drama */
 .reliable-grid-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -620,7 +620,7 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* 瀑布流布局 - 用于Comedy、Romance和Fantasy */
+/* Masonry layout - for Comedy, Romance and Fantasy */
 .reliable-masonry-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -657,7 +657,7 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* 共享样式 */
+/* Shared styles */
 .reliable-grid-item:hover,
 .reliable-masonry-item:hover {
   transform: translateY(-5px);
@@ -710,7 +710,7 @@
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-/* 模态框样式 */
+/* Modal styles */
 .reliable-modal {
   position: fixed;
   top: 0;
@@ -810,7 +810,7 @@
   right: 20px;
 }
 
-/* 小型加载指示器 */
+/* Small loading spinner */
 .loading-spinner-small {
   width: 30px;
   height: 30px;
@@ -820,7 +820,7 @@
   animation: spin 1s ease-in-out infinite;
 }
 
-/* 加载更多指示器 */
+/* Load more indicator */
 .load-more-indicator {
   width: 100%;
   padding: 1rem 0;
@@ -828,7 +828,7 @@
   color: white;
 }
 
-/* 图库网格样式 */
+/* Gallery grid styles */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
